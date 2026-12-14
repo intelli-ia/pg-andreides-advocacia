@@ -1,0 +1,67 @@
+import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Poppins } from "next/font/google";
+import Script from "next/script";
+import MotionProvider from "@/components/ui/MotionProvider";
+import { GTM_ID, SITE_URL, WHATSAPP_PHONE } from "@/lib/config";
+import { BRAND, SEO } from "@/lib/content";
+import "./globals.css";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-playfair",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
+  variable: "--font-poppins",
+});
+
+const description = SEO.description + (WHATSAPP_PHONE ? SEO.descriptionWhatsapp : "");
+const ogImage = { url: "/og.jpg", width: 1200, height: 630, alt: BRAND };
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: SEO.title,
+  description,
+  keywords: SEO.keywords,
+  alternates: { canonical: "/" },
+  openGraph: { title: SEO.title, description, type: "website", locale: "pt_BR", siteName: BRAND, url: "/", images: [ogImage] },
+  twitter: { card: "summary_large_image", title: SEO.title, description, images: [ogImage.url] },
+};
+
+export const viewport: Viewport = { themeColor: "#142b3b" };
+
+/** Dados estruturados: somente informações confirmadas na copy. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: BRAND,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og.jpg`,
+  description,
+  founder: { "@type": "Person", name: "Marcos Andreides", jobTitle: "Advogado", identifier: "OAB/BA 80.252" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${playfair.variable} ${poppins.variable}`}>
+      <body className="font-body antialiased">
+        {/* sem JavaScript, o conteúdo animado continua visível */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <MotionProvider>{children}</MotionProvider>
+        {GTM_ID && (
+          <Script id="gtm" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        )}
+      </body>
+    </html>
+  );
+}

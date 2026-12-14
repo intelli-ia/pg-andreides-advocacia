@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Andreides Advocacia                                                */
+/*  #142B3B azul-petróleo · #B99A55 dourado · #EAE6DC areia            */
+/*  Playfair Display (títulos) · Poppins (texto)                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-navy: #142b3b;
+  --color-navy-deep: #0c1c28;
+  --color-navy-soft: #1d3b50;
+  --color-gold: #b99a55;
+  --color-gold-light: #d0b473;
+  /* dourado escurecido: único que atinge contraste AA como texto em fundo claro */
+  --color-gold-ink: #725a26;
+  --color-sand: #eae6dc;
+  --color-ivory: #f7f5f0;
+  --color-muted: #4b5862;
+
+  --font-heading: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--color-ivory);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy-deep);
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------------- Tipografia ---------------- */
+
+@utility type-hero {
+  font-size: clamp(3rem, 1.4rem + 6vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -0.012em;
+}
+@utility type-section {
+  font-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------------- Movimento (discreto, como no padrão da casa) ---------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .slow-zoom {
+    animation: none;
+  }
+}
