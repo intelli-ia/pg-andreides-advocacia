@@ -25,6 +25,9 @@ export const MAP_URL: string = "";
 /** IDs de rastreamento. Vazio = o script não é carregado. */
 export const GTM_ID: string = "";
 
+/** ID de medição do Google Analytics 4 (fluxo "Andreides Advocacia"). */
+export const GA_ID: string = "G-61RL9ND5Q0";
+
 export const SITE_URL = "https://andreidesadvocacia.com.br";
 
 /**

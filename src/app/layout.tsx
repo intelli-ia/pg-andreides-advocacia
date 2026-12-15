@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import Script from "next/script";
 import MotionProvider from "@/components/ui/MotionProvider";
-import { GTM_ID, SITE_URL, WHATSAPP_PHONE } from "@/lib/config";
+import { GA_ID, GTM_ID, SITE_URL, WHATSAPP_PHONE } from "@/lib/config";
 import { BRAND, SEO } from "@/lib/content";
 import "./globals.css";
 
@@ -51,12 +51,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${playfair.variable} ${poppins.variable}`}>
       <head>
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7W8WVC6"></script>
+        {GA_ID && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
         <script
           dangerouslySetInnerHTML={{
             __html: `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  ${GA_ID ? `gtag('config', '${GA_ID}');` : ""}
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"]') : null;
+    if (a) gtag('event', 'whatsapp_click', { link_url: a.href });
+  });
 `,
           }}
         />
