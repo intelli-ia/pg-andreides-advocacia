@@ -98,10 +98,10 @@ export const CONTACT = {
 };
 
 export const SEO = {
-  title: "Andreides Advocacia | Assessoria Jurídica",
-  /** A frase sobre WhatsApp só entra depois que o canal oficial for confirmado. */
+  title: "Andreides Advocacia | Direito Agrário e Tributário",
   description:
-    "Conheça a Andreides Advocacia, escritório de Marcos Andreides. Assessoria jurídica para pessoas, empresas e produtores rurais.",
-  descriptionWhatsapp: " Atendimento via WhatsApp.",
+    "Assessoria jurídica em Direito Agrário e Tributário, com atuação em crédito rural, contratos, endividamento e questões tributárias.",
+  /** A descrição SEO já está completa, sem sufixo adicional. */
+  descriptionWhatsapp: "",
   keywords: ["Andreides Advocacia", "Marcos Andreides", "assessoria jurídica", "advocacia para produtores rurais"],
 };
