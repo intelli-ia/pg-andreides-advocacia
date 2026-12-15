@@ -18,6 +18,7 @@ export const NAV = [
 
 export const HERO = {
   title: ["Andreides", "Advocacia"],
+  practiceTitle: "Direito Agrário e Tributário",
   subtitle: "Assessoria jurídica para pessoas, empresas e produtores rurais.",
   primary: "Falar com o escritório",
   secondary: "Conhecer as áreas de atuação",
@@ -25,7 +26,7 @@ export const HERO = {
 
 export const AREAS = {
   title: "Áreas de atuação",
-  featuredTitle: "Áreas em destaque",
+  featuredTitle: "Direito Agrário e Crédito Rural",
   featured: [
     {
       title: "Crédito e endividamento rural",

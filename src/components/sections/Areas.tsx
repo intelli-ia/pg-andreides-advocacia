@@ -26,7 +26,7 @@ export default function Areas() {
           </Reveal>
 
           <Reveal className="mt-20 flex items-center gap-5">
-            <h3 className="shrink-0 font-heading text-2xl italic sm:text-[1.75rem]">{AREAS.featuredTitle}</h3>
+            <h3 className="min-w-0 font-heading text-2xl italic sm:text-[1.75rem]">{AREAS.featuredTitle}</h3>
             <span aria-hidden className="h-px flex-1 bg-gold/60" />
           </Reveal>
 

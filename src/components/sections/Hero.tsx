@@ -18,11 +18,12 @@ export default function Hero() {
           <div>
             <h1 className="rise type-hero font-heading font-normal [animation-delay:80ms]">
               <span className="block">{HERO.title[0]}</span>{" "}
-              <span className="block italic text-gold-light">{HERO.title[1]}</span>
+              <span className="block italic text-gold-light">{HERO.title[1]}</span>{" "}
+              <span className="mt-4 block text-xl leading-snug tracking-normal sm:text-2xl">— {HERO.practiceTitle}</span>
             </h1>
-            <h2 className="rise mt-7 max-w-[34rem] text-pretty text-lg font-light leading-relaxed text-sand [animation-delay:180ms] sm:text-[1.375rem]">
+            <p className="rise mt-7 max-w-[34rem] text-pretty text-lg font-light leading-relaxed text-sand [animation-delay:180ms] sm:text-[1.375rem]">
               {HERO.subtitle}
-            </h2>
+            </p>
             <div className="rise mt-10 flex flex-col gap-3 [animation-delay:280ms] sm:flex-row sm:flex-wrap sm:gap-4">
               <CTAButton label={HERO.primary} />
               <CTAButton label={HERO.secondary} href="#areas" variant="outline-light" />
