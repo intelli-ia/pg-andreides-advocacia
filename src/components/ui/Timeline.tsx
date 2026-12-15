@@ -28,13 +28,19 @@ export default function Timeline({ steps }: { steps: { title: string; text: stri
               />
             </motion.span>
           )}
+          {/* o selo fica fora do Reveal: o transform da animação deslocaria o posicionamento absoluto */}
+          <motion.span
+            aria-hidden
+            data-reveal
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.85, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className={`absolute left-0 top-0 flex h-[3.5rem] w-12 items-center justify-center bg-navy font-heading text-lg text-gold-light ${hexagon}`}
+          >
+            {roman[i]}
+          </motion.span>
           <Reveal delay={i * 0.08}>
-            <span
-              aria-hidden
-              className={`absolute left-0 top-0 flex h-[3.5rem] w-12 items-center justify-center bg-navy font-heading text-lg text-gold-light ${hexagon}`}
-            >
-              {roman[i]}
-            </span>
             <h3 className="pt-3 font-heading text-[1.375rem] leading-snug sm:text-2xl">{step.title}</h3>
             <p className="mt-3 max-w-[36rem] text-[0.9375rem] font-light leading-[1.85] text-muted">{step.text}</p>
           </Reveal>
