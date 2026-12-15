@@ -49,6 +49,18 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${playfair.variable} ${poppins.variable}`}>
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7W8WVC6"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`,
+          }}
+        />
+      </head>
       <body className="font-body antialiased">
         {/* sem JavaScript, o conteúdo animado continua visível */}
         <noscript>
