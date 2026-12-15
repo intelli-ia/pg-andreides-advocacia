@@ -3,7 +3,7 @@ import { Playfair_Display, Poppins } from "next/font/google";
 import Script from "next/script";
 import MotionProvider from "@/components/ui/MotionProvider";
 import { GA_ID, GTM_ID, SITE_URL, WHATSAPP_PHONE } from "@/lib/config";
-import { BRAND, SEO } from "@/lib/content";
+import { AREAS, BRAND, SEO } from "@/lib/content";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -39,11 +39,27 @@ export const viewport: Viewport = { themeColor: "#142b3b" };
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
+  "@id": `${SITE_URL}/#organization`,
   name: BRAND,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og.jpg`,
-  description,
+  logo: `${SITE_URL}/marca/logo-completa.svg`,
+  description: "Assessoria jurídica em Direito Agrário e Tributário, com atuação em crédito rural e endividamento rural.",
+  ...(WHATSAPP_PHONE ? { telephone: `+${WHATSAPP_PHONE}` } : {}),
   founder: { "@type": "Person", name: "Marcos Andreides", jobTitle: "Advogado", identifier: "OAB/BA 80.252" },
+  sameAs: ["https://www.instagram.com/andreides_advocacia/"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Áreas de atuação jurídica",
+    itemListElement: AREAS.featured.map((area) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: area.title,
+        description: area.text,
+      },
+    })),
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
